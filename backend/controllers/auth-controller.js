@@ -6,6 +6,7 @@ const home = async (req, res) => {
     res.send("Welcome to the home page using controller");
   } catch (error) {
     console.log(error);
+    next(error);
   }
 };
 const register = async (req, res) => {
@@ -43,7 +44,7 @@ const register = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error" });
+    next(error);
   }
 };
 
@@ -81,7 +82,7 @@ const login = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server error. Please try again later." });
+    next(error);
   }
 };
 
